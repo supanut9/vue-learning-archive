@@ -33,8 +33,13 @@
       <input
         type="text"
         v-on:input="setName"
+        v-on:keyup.enter="confirmInput"
       />
-      <p>Your Name: {{ name }}</p>
+      <p>Your Name: {{ confirmedName }}</p>
+      <form v-on:submit.prevent="submitForm">
+        <input type="text" />
+        <button>Sign Up</button>
+      </form>
     </section>
   </body>
 </html>
